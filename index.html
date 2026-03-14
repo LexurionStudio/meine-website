@@ -1,1 +1,106 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Meine Text Website</title>
 
+<style>
+
+body{
+font-family: Arial;
+background:#f0f2f5;
+text-align:center;
+margin:40px;
+}
+
+h1{
+color:#333;
+}
+
+textarea{
+width:80%;
+height:300px;
+padding:15px;
+font-size:16px;
+border-radius:10px;
+border:1px solid #ccc;
+}
+
+button{
+padding:10px 20px;
+margin:10px;
+font-size:16px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+}
+
+.save{
+background:#28a745;
+color:white;
+}
+
+.download{
+background:#007bff;
+color:white;
+}
+
+.clear{
+background:#dc3545;
+color:white;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Mein Online Text Editor</h1>
+
+<textarea id="text" placeholder="Schreibe hier deinen Text..."></textarea>
+
+<br>
+
+<button class="save" onclick="saveText()">Speichern</button>
+<button class="download" onclick="downloadText()">Download .txt</button>
+<button class="clear" onclick="clearText()">Löschen</button>
+
+<script>
+
+function saveText(){
+let text = document.getElementById("text").value;
+localStorage.setItem("meinText",text);
+alert("Text gespeichert!");
+}
+
+window.onload = function(){
+let saved = localStorage.getItem("meinText");
+if(saved){
+document.getElementById("text").value = saved;
+}
+}
+
+function downloadText(){
+
+let text = document.getElementById("text").value;
+
+let blob = new Blob([text], {type:"text/plain"});
+
+let link = document.createElement("a");
+
+link.href = URL.createObjectURL(blob);
+
+link.download = "dokument.txt";
+
+link.click();
+
+}
+
+function clearText(){
+document.getElementById("text").value="";
+}
+
+</script>
+
+</body>
+</html>
